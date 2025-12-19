@@ -31,6 +31,9 @@ import org.springframework.util.StringUtils;
  * for the conversation. For example, you might use a system message to instruct the
  * generative to behave like a certain character or to provide answers in a specific
  * format.
+ * <p>
+ * 一条类型为“系统”的消息作为输入传递。系统消息提供对话的高级指令。此角色通常提供对话的高级指令。
+ * 例如，您可以使用系统消息来指示生成式程序表现得像某个特定角色，或以特定的格式提供答案。
  */
 public class SystemMessage extends AbstractMessage {
 

@@ -31,6 +31,8 @@ public enum DocumentMetadata {
 	 * Measure of distance between the document embedding and the query vector.
 	 * The lower the distance, the more they are similar.
 	 * It's the opposite of the similarity score.
+	 *
+	 * 文档嵌入向量与查询向量之间的距离度量。距离越小，两者越相似。它与相似度得分相反。
 	 */
 	DISTANCE("distance");
 

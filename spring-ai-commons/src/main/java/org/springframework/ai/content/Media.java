@@ -61,6 +61,12 @@ import org.springframework.util.MimeType;
  *
  * <p>
  * This class is used as a parameter in the constructor of the UserMessage class.
+ * 此类用作 UserMessage 类构造函数的参数。
+ * <p>
+ *
+ * Media 类表示消息中媒体附件的数据和元数据。它由 MIME 类型、原始数据以及可选的元数据（例如 id 和 name）组成。
+ * UserMessage 类可以使用 Media 对象来附加各种类型的内容例如图像、文档或视频。
+ * 与 AI 模型交互时，id 和 name 字段有助于跟踪和引用特定的媒体对象。
  *
  * @author Christian Tzolov
  * @author Mark Pollack

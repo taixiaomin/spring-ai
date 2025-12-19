@@ -27,6 +27,9 @@ import org.springframework.ai.document.Document;
  * data, and a chat response. The evaluation request is used to evaluate the relevance or
  * correctness of the chat response based on the context.
  *
+ * <p></p>
+ * 表示一个评估请求，其中包含用户文本、内容列表数据和聊天回复。该评估请求用于根据上下文评估聊天回复的相关性或正确性。
+ *
  * @author Mark Pollack
  * @author Eddú Meléndez
  * @since 1.0.0 M1

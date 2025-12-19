@@ -46,6 +46,7 @@ import org.springframework.util.MimeType;
 
 /**
  * Client to perform stateless requests to an AI Model, using a fluent API.
+ * 客户端使用流畅的 API 向 AI 模型执行无状态请求。
  * <p>
  * Use {@link ChatClient#builder(ChatModel)} to prepare an instance.
  *

@@ -30,6 +30,8 @@ public interface ChatOptions extends ModelOptions {
 	/**
 	 * Returns the model to use for the chat.
 	 * @return the model to use for the chat
+	 *
+	 * 获取模型名称
 	 */
 	@Nullable
 	String getModel();
@@ -37,6 +39,19 @@ public interface ChatOptions extends ModelOptions {
 	/**
 	 * Returns the frequency penalty to use for the chat.
 	 * @return the frequency penalty to use for the chat
+	 * <p></p>
+	 * 频率惩罚是控制AI生成文本时重复使用词汇的机制。
+	 * 降低模型重复生成相同词汇或短语的概率。通常在 -2.0 到 2.0 之间，多数模型默认为 0（无惩罚）
+	 * 例如
+	 * 低频率惩罚 (0.0):
+	 * "今天天气很好，很好，真的很好..."
+	 * 高频率惩罚 (1.0):
+	 * "今天天气很好，阳光明媚，微风轻拂..."
+	 * <p></p>
+	 *
+	 * 正值: 惩罚频繁出现的词汇，鼓励多样性
+	 * 负值: 允许更多重复，增加一致性
+	 * 零值: 不施加额外惩罚
 	 */
 	@Nullable
 	Double getFrequencyPenalty();
@@ -44,6 +59,7 @@ public interface ChatOptions extends ModelOptions {
 	/**
 	 * Returns the maximum number of tokens to use for the chat.
 	 * @return the maximum number of tokens to use for the chat
+	 * 最大token数限制
 	 */
 	@Nullable
 	Integer getMaxTokens();
@@ -51,6 +67,19 @@ public interface ChatOptions extends ModelOptions {
 	/**
 	 * Returns the presence penalty to use for the chat.
 	 * @return the presence penalty to use for the chat
+	 *
+	 * <p></p>
+	 * 存在惩罚参数是控制AI生成文本时引入新话题和词汇的机制
+	 * 调节模型在生成文本时引入新词汇和话题的倾向。通常在 -2.0 到 2.0 之间，多数模型默认为 0（无特殊倾向）
+	 *
+	 * 例如：
+	 * 频率惩罚 (0.8):
+	 * 可能输出涉及多个不同主题的内容（即鼓励引入新的话题）
+	 *
+	 * <p></p>
+	 * 频率惩罚 (-0.5):
+	 * 更倾向于围绕初始话题展开，保持话题集中
+	 *
 	 */
 	@Nullable
 	Double getPresencePenalty();
@@ -58,6 +87,9 @@ public interface ChatOptions extends ModelOptions {
 	/**
 	 * Returns the stop sequences to use for the chat.
 	 * @return the stop sequences to use for the chat
+	 *
+	 *
+	 * 定义停止标记，例如遇到(Arrays.asList("\n\n", "###")时停止生成
 	 */
 	@Nullable
 	List<String> getStopSequences();
@@ -65,6 +97,10 @@ public interface ChatOptions extends ModelOptions {
 	/**
 	 * Returns the temperature to use for the chat.
 	 * @return the temperature to use for the chat
+	 *
+	 * 值越大，创意性回复(较高随机性)
+	 * 值越小，精致性回复(较低随机性)
+	 *
 	 */
 	@Nullable
 	Double getTemperature();

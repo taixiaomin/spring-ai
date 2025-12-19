@@ -23,6 +23,9 @@ import java.util.Objects;
 /**
  * The ToolResponseMessage class represents a message with a function content in a chat
  * application.
+ * ToolResponseMessage 类表示in a chat application.中带有函数内容的消息。
+ * <p></p>
+ * 调用工具的响应封装
  *
  * @author Christian Tzolov
  * @author Eric Bottard

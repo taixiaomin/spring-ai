@@ -22,44 +22,44 @@ public final class SpringAIModels {
 		// Avoids instantiation
 	}
 
-	public static final String ANTHROPIC = "anthropic";
+	public static final String ANTHROPIC = "anthropic"; // Anthropic
 
-	public static final String AZURE_OPENAI = "azure-openai";
+	public static final String AZURE_OPENAI = "azure-openai"; // Microsoft
 
-	public static final String BEDROCK_COHERE = "bedrock-cohere";
+	public static final String BEDROCK_COHERE = "bedrock-cohere"; // Amazon
 
-	public static final String BEDROCK_CONVERSE = "bedrock-converse";
+	public static final String BEDROCK_CONVERSE = "bedrock-converse"; // Amazon
 
-	public static final String BEDROCK_TITAN = "bedrock-titan";
+	public static final String BEDROCK_TITAN = "bedrock-titan"; // Amazon
 
-	public static final String HUGGINGFACE = "huggingface";
+	public static final String HUGGINGFACE = "huggingface"; // Hugging Face
 
-	public static final String MINIMAX = "minimax";
+	public static final String MINIMAX = "minimax"; // 中国 MiniMax公司
 
-	public static final String MISTRAL = "mistral";
+	public static final String MISTRAL = "mistral"; // 法国 Mistral AI 公司
 
-	public static final String OCI_GENAI = "oci-genai";
+	public static final String OCI_GENAI = "oci-genai"; // Oracle
 
-	public static final String OLLAMA = "ollama";
+	public static final String OLLAMA = "ollama"; //  Ollama (一个本地运行大型语言模型的工具和服务平台。)
 
-	public static final String OPENAI = "openai";
+	public static final String OPENAI = "openai"; // OpenAI
 
-	public static final String OPENAI_SDK = "openai-sdk";
+	public static final String OPENAI_SDK = "openai-sdk"; // OpenAI
 
-	public static final String POSTGRESML = "postgresml";
+	public static final String POSTGRESML = "postgresml"; // PostgresML (在PostgreSQL数据库内构建、训练和部署机器学习模型的平台。)
 
-	public static final String STABILITY_AI = "stabilityai";
+	public static final String STABILITY_AI = "stabilityai"; // Stability AI (主要从事图像生成和多模态AI模型的研发，例如Stable Diffusion)
 
-	public static final String TRANSFORMERS = "transformers";
+	public static final String TRANSFORMERS = "transformers"; // Hugging Face (基于Hugging Face Transformers库实现的模型调用)
 
-	public static final String VERTEX_AI = "vertexai";
+	public static final String VERTEX_AI = "vertexai"; //  Google ( Google Cloud提供的统一机器学习平台，整合了AutoML和AI Platform)
 
-	public static final String GOOGLE_GEN_AI = "google-genai";
+	public static final String GOOGLE_GEN_AI = "google-genai"; // Google提供的生成式AI服务，如Gemini等模型。
 
-	public static final String ZHIPUAI = "zhipuai";
+	public static final String ZHIPUAI = "zhipuai";  // 智谱AI 中国公司，开发了GLM系列大语言模型。
 
-	public static final String DEEPSEEK = "deepseek";
+	public static final String DEEPSEEK = "deepseek"; //  DeepSeek 深度求索（DeepSeek）是一家专注于通用人工智能技术研发的公司
 
-	public static final String ELEVEN_LABS = "elevenlabs";
+	public static final String ELEVEN_LABS = "elevenlabs"; // ElevenLabs 致力于语音合成和音频相关AI技术的创新公司。
 
 }

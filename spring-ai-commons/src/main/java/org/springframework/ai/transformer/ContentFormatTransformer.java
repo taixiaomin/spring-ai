@@ -28,6 +28,9 @@ import org.springframework.ai.document.DocumentTransformer;
  * ContentFormatTransformer processes a list of documents by applying a content formatter
  * to each document.
  *
+ * ContentFormatTransformer 通过对每个文档应用内容格式化程序来处理文档列表。
+ * 本质上是一个文档转换器，用于确保文档内容按照指定格式呈现和处理。
+ *
  * @author Christian Tzolov
  * @since 1.0.0
  */

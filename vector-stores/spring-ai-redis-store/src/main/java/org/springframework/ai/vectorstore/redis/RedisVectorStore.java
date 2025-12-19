@@ -352,8 +352,11 @@ public class RedisVectorStore extends AbstractObservationVectorStore implements 
 
 	@Override
 	public void doAdd(List<Document> documents) {
+		// 保证一致性
 		try (Pipeline pipeline = this.jedis.pipelined()) {
 
+			// float[] 向量数组 长度称之为 维度
+			// 使用大模型执行嵌入
 			List<float[]> embeddings = this.embeddingModel.embed(documents, EmbeddingOptions.builder().build(),
 					this.batchingStrategy);
 
@@ -407,6 +410,7 @@ public class RedisVectorStore extends AbstractObservationVectorStore implements 
 	protected void doDelete(Filter.Expression filterExpression) {
 		Assert.notNull(filterExpression, "Filter expression must not be null");
 
+		// 先根据表达式查询，然后删除
 		try {
 			String filterStr = this.filterExpressionConverter.convertExpression(filterExpression);
 
@@ -461,6 +465,7 @@ public class RedisVectorStore extends AbstractObservationVectorStore implements 
 
 		String filter = nativeExpressionFilter(request);
 
+		// %s=>[KNN %s @%s $%s AS %s]
 		String queryString = String.format(QUERY_FORMAT, filter, request.getTopK(), this.embeddingFieldName,
 				EMBEDDING_PARAM_NAME, DISTANCE_FIELD_NAME);
 
@@ -476,11 +481,13 @@ public class RedisVectorStore extends AbstractObservationVectorStore implements 
 			embedding = normalize(embedding);
 		}
 
+		// 构建查询条件
 		Query query = new Query(queryString).addParam(EMBEDDING_PARAM_NAME, RediSearchUtil.toByteArray(embedding))
 			.returnFields(returnFields.toArray(new String[0]))
 			.limit(0, request.getTopK())
 			.dialect(2);
 
+		// 执行具体查询
 		SearchResult result = this.jedis.ftSearch(this.indexName, query);
 
 		// Add more detailed logging to understand thresholding
@@ -491,6 +498,7 @@ public class RedisVectorStore extends AbstractObservationVectorStore implements 
 
 		// Apply filtering based on effective threshold (may be different for IP metric)
 		List<Document> documents = result.getDocuments().stream().filter(d -> {
+			// ***** 过滤删选逻辑 相似度阈值比较 *****
 			float score = similarityScore(d);
 			boolean isAboveThreshold = score >= effectiveThreshold;
 			if (logger.isDebugEnabled()) {
@@ -575,7 +583,7 @@ public class RedisVectorStore extends AbstractObservationVectorStore implements 
 		}
 
 		// If using IP (inner product), higher is better (it's a dot product)
-		// For COSINE and L2, lower is better (they're distances)
+		// For COSINE and L2, lower is better (they're distances) 余弦函数和L2函数越低越好
 		float normalizedScore;
 
 		switch (this.distanceMetric) {
@@ -643,6 +651,7 @@ public class RedisVectorStore extends AbstractObservationVectorStore implements 
 			return;
 		}
 
+		// Redis的 FT CREATE 命令创建
 		String response = this.jedis.ftCreate(this.indexName,
 				FTCreateParams.createParams().on(IndexDataType.JSON).addPrefix(this.prefix), schemaFields());
 		if (!RESPONSE_OK.test(response)) {
@@ -1240,9 +1249,14 @@ public class RedisVectorStore extends AbstractObservationVectorStore implements 
 
 	/**
 	 * Supported distance metrics for vector similarity in Redis.
+	 * 在 Redis 的向量搜索（Vector Similarity Search）中，L2、IP 和 COSINE 是三种核心的距离度量（Distance Metrics）。
+	 * 它们决定了 Redis 如何计算两个向量之间的“相似程度”。
 	 */
 	public enum DistanceMetric {
 
+		// L2 (Euclidean Distance / 欧几里得距离) 衡量的是多维空间中两个点之间的直线距离。 计算两个向量对应元素的差的平方和，再开方。
+		// COSINE (Cosine Distance / 余弦距离) 衡量的是两个向量在方向上的夹角，而忽略它们的长度。计算逻辑：$1 - \text{Cosine Similarity}$。其中余弦相似度是两个向量的内积除以它们的长度之积。
+		// IP (Inner Product / 内积/点积)  衡量的是一个向量在另一个向量方向上的投影长度。两个向量对应位置的元素相乘并求和。在 Redis 中，为了符合“越小越相似”的检索逻辑，通常返回的是 $1 - IP$。
 		COSINE("COSINE"), L2("L2"), IP("IP");
 
 		private final String redisName;

@@ -33,7 +33,8 @@ import org.springframework.util.CollectionUtils;
 /**
  * Title extractor with adjacent sharing that uses generative to extract
  * 'section_summary', 'prev_section_summary', 'next_section_summary' metadata fields.
- *
+ * 标题提取器，支持相邻共享，使用生成式方法提取
+ * 'section_summary'、'prev_section_summary'、'next_section_summary' 元数据字段。
  * @author Christian Tzolov
  * @since 1.0.0
  */

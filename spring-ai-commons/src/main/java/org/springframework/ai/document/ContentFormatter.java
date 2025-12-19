@@ -19,6 +19,7 @@ package org.springframework.ai.document;
 /**
  * Converts the Document text and metadata into an AI, prompt-friendly text
  * representation.
+ * 将文档文本和元数据转换为 AI 可识别的文本表示形式。
  *
  * @author Christian Tzolov
  */

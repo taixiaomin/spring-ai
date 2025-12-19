@@ -23,7 +23,8 @@ import org.springframework.ai.content.Media;
  * The Message interface represents a message that can be sent or received in a chat
  * application. Messages can have content, media attachments, properties, and message
  * types.
- *
+ * 消息接口表示可以在聊天应用程序中发送或接收的消息。
+ * 消息可以包含内容、媒体附件、属性和消息类型。
  * @see Media
  * @see MessageType
  */

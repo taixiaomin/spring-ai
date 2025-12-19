@@ -20,6 +20,7 @@ import java.util.Map;
 
 /**
  * Data structure that contains content and metadata. Common parent for the
+ * 包含内容和元数据的数据结构。是以下类的共同父类
  * {@link org.springframework.ai.document.Document} and the
  * {@link org.springframework.ai.chat.messages.Message} classes.
  *

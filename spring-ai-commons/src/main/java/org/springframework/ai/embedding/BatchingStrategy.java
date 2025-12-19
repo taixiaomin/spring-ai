@@ -34,6 +34,11 @@ public interface BatchingStrategy {
 	 * The incoming collection of {@link Document}s are split into sub-batches. It is
 	 * important to preserve the order of the list of {@link Document}s when batching as
 	 * they are mapped to their corresponding embeddings by their order.
+	 *
+	 * EmbeddingModel 的实现可以调用此方法来优化嵌入标记。
+	 * 传入的 {@link Document} 集合会被拆分成子批次。在进行批次处理时，
+	 * 保持 {@link Document} 列表的顺序非常重要，因为它们会根据顺序映射到相应的嵌入。
+	 *
 	 * @param documents to batch
 	 * @return a list of sub-batches that contain {@link Document}s.
 	 */

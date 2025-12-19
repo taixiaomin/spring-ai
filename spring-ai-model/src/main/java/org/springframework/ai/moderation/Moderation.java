@@ -25,6 +25,8 @@ import java.util.Objects;
  * moderation ID, model, and a list of moderation results. To create an instance of
  * Moderation, use the Builder class.
  *
+ * Moderation 类表示审核过程的结果。它包含：审核 ID、模型和审核结果列表。要创建 Moderation 的实例，请使用 Builder 类。
+ *
  * @author Ahmed Yousri
  * @author Ilayaperumal Gopinathan
  * @since 1.0.0

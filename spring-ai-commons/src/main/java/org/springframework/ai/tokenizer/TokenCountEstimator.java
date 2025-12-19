@@ -20,7 +20,6 @@ import org.springframework.ai.content.MediaContent;
 
 /**
  * Estimates the number of tokens in a given text or message.
- *
  * @author Christian Tzolov
  * @since 1.0.0
  */
@@ -28,6 +27,7 @@ public interface TokenCountEstimator {
 
 	/**
 	 * Estimates the number of tokens in the given text.
+	 * // 估算给定文本或消息中的词元数量。
 	 * @param text the text to estimate the number of tokens for.
 	 * @return the estimated number of tokens.
 	 */

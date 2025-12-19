@@ -23,6 +23,8 @@ package org.springframework.ai.model;
  */
 public interface EmbeddingModelDescription extends ModelDescription {
 
+
+	// 维度 向量数组的长度
 	default int getDimensions() {
 		return -1;
 	}

@@ -16,5 +16,9 @@
 
 /**
  * Core observation abstractions.
+ *
+ * Content 接口是基础内容接口，定义了文本内容和元数据的基本结构
+ * MediaContent 接口继承自 Content，扩展了对媒体资源的支持
+ *
  */
 package org.springframework.ai.content;

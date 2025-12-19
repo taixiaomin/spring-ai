@@ -39,6 +39,8 @@ import org.springframework.util.StringUtils;
  * The Prompt class represents a prompt used in AI model requests. A prompt consists of
  * one or more messages and additional chat options.
  *
+ * Prompt 类表示 AI 模型请求中使用的Prompt。一个Prompt包含一条或多条消息以及其他chat参数。
+ *
  * @author Mark Pollack
  * @author luocongqiu
  * @author Thomas Vitale

@@ -30,6 +30,21 @@ import org.springframework.util.CollectionUtils;
  * indicates messages that the generative has previously generated in the conversation. By
  * including assistant messages in the series, you provide context to the generative about
  * prior exchanges in the conversation.
+ * 让生成式系统知道内容是针对用户生成的。此角色指示生成式系统之前在对话中生成的消息。
+ * 通过在消息序列中包含辅助消息，您可以为生成式系统提供关于先前对话交流的上下文。
+ * <p>
+ *
+ * 只是统一抽象层，每一个大模型还需要再各个子类中自己实现，
+ * 但抽象的字段各个大模型基本都会填充
+ * <p></p>
+ * 代表 AI Assistant（如大语言模型）对用户请求的响应内容
+ * 1. 文本回复内容
+ * 2. 工具调用信息（toolCalls）
+ * 3. 媒体附件（media）：AI 返回的图片、文档等多媒体内容
+ * 4. 元数据（metadata）：其他相关信息
+ *
+ *
+ *
  *
  * @author Mark Pollack
  * @author Christian Tzolov

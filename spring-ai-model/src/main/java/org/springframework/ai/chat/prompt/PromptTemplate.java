@@ -42,6 +42,11 @@ import org.springframework.util.StreamUtils;
  * A template for creating prompts. It allows you to define a template string with
  * placeholders for variables, and then render the template with specific values for those
  * variables.
+ *
+ * 用于创建提示的模板。它允许您定义一个包含变量占位符的模板字符串，然后使用这些变量的特定值来渲染模板。
+ * 有一个实现类是 StTemplateRenderer 可以看看他是如何实现的。
+ * 实际上很好理解，就是字符串和参数去拼，但具体的语法规则不一样
+ *
  */
 public class PromptTemplate implements PromptTemplateActions, PromptTemplateMessageActions {
 

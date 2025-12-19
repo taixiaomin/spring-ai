@@ -259,10 +259,12 @@ public class PgVectorStore extends AbstractObservationVectorStore implements Ini
 		List<float[]> embeddings = this.embeddingModel.embed(documents, EmbeddingOptions.builder().build(),
 				this.batchingStrategy);
 
+		// 分批插入 不保证事务
 		List<List<Document>> batchedDocuments = batchDocuments(documents);
 		batchedDocuments.forEach(batchDocument -> insertOrUpdateBatch(batchDocument, documents, embeddings));
 	}
 
+	// 分批文档
 	private List<List<Document>> batchDocuments(List<Document> documents) {
 		List<List<Document>> batches = new ArrayList<>();
 		for (int i = 0; i < documents.size(); i += this.maxDocumentBatchSize) {
@@ -392,6 +394,7 @@ public class PgVectorStore extends AbstractObservationVectorStore implements Ini
 				}, getQueryEmbedding(query));
 	}
 
+	// 使用大模型嵌入
 	private PGvector getQueryEmbedding(String query) {
 		float[] embedding = this.embeddingModel.embed(query);
 		return new PGvector(embedding);
@@ -402,7 +405,7 @@ public class PgVectorStore extends AbstractObservationVectorStore implements Ini
 	}
 
 	// ---------------------------------------------------------------------------------
-	// Initialize
+	// Initialize  创建vector hstore等
 	// ---------------------------------------------------------------------------------
 	@Override
 	public void afterPropertiesSet() {
@@ -535,10 +538,15 @@ public class PgVectorStore extends AbstractObservationVectorStore implements Ini
 	public enum PgIndexType {
 
 		/**
+		 * 执行精确最近邻搜索，可实现完美召回。
 		 * Performs exact nearest neighbor search, which provides perfect recall.
 		 */
 		NONE,
 		/**
+		 *
+		 * IVFFlat 索引将向量分割成列表，然后搜索其中一个子集：与查询向量最接近的列表。
+		 * 它的构建速度更快，并且比 HNSW 占用更少的内存，但查询性能较低（就速度-召回率的权衡而言）。
+		 * </p>
 		 * An IVFFlat index divides vectors into lists, and then searches a subset of
 		 * those lists that are closest to the query vector. It has faster build times and
 		 * uses less memory than HNSW, but has lower query performance (in terms of
@@ -546,18 +554,19 @@ public class PgVectorStore extends AbstractObservationVectorStore implements Ini
 		 */
 		IVFFLAT,
 		/**
-		 * An HNSW index creates a multilayer graph. It has slower build times and uses
-		 * more memory than IVFFlat, but has better query performance (in terms of
-		 * speed-recall tradeoff). There’s no training step like IVFFlat, so the index can
-		 * be created without any data in the table.
-		 */
+         * HNSW 索引创建一个多层图。它的构建速度较慢，内存占用比 IVFFlat 索引更多，但查询性能更好（在速度和召回率的权衡方面）。它不像 IVFFlat 索引那样需要训练步骤，因此索引可以在表中没有任何数据的情况下创建。
+         * An HNSW index creates a multilayer graph. It has slower build times and uses
+         * more memory than IVFFlat, but has better query performance (in terms of
+         * speed-recall tradeoff). There’s no training step like IVFFlat, so the index can
+         * be created without any data in the table.
+         */
 		HNSW
 
 	}
 
 	/**
-	 * The ID type for the Pg vector store schema. Defaults to UUID.
-	 */
+     * The ID type for the Pg vector store schema. Defaults to UUID.
+     */
 	public enum PgIdType {
 
 		UUID, TEXT, INTEGER, SERIAL, BIGSERIAL
@@ -565,9 +574,9 @@ public class PgVectorStore extends AbstractObservationVectorStore implements Ini
 	}
 
 	/**
-	 * Defaults to CosineDistance. But if vectors are normalized to length 1 (like OpenAI
-	 * embeddings), use inner product (NegativeInnerProduct) for best performance.
-	 */
+     * Defaults to CosineDistance. But if vectors are normalized to length 1 (like OpenAI
+     * embeddings), use inner product (NegativeInnerProduct) for best performance.
+     */
 	public enum PgDistanceType {
 
 		// NOTE: works only if vectors are normalized to length 1 (like OpenAI

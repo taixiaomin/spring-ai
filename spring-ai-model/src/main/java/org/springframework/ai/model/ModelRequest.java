@@ -30,6 +30,8 @@ package org.springframework.ai.model;
 public interface ModelRequest<T> {
 
 	/**
+	 * 获取人工智能模型所需的指令或输入。
+	 *
 	 * Retrieves the instructions or input required by the AI model.
 	 * @return the instructions or input required by the AI model
 	 */

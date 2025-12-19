@@ -31,6 +31,7 @@ import org.springframework.util.Assert;
 
 /**
  * Keyword extractor that uses generative to extract 'excerpt_keywords' metadata field.
+ * 使用生成式方法提取“excerpt_keywords”元数据字段的关键词提取器。
  *
  * @author Christian Tzolov
  * @author YunKui Lu

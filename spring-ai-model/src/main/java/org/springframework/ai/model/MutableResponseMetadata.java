@@ -25,6 +25,7 @@ import java.util.function.Function;
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
 
+// Mutable 可变的
 public class MutableResponseMetadata implements ResponseMetadata {
 
 	private final Map<String, Object> map = new ConcurrentHashMap<>();

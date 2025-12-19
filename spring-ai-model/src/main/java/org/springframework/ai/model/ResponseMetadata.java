@@ -24,6 +24,8 @@ import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
 
 /**
+ * 表示与人工智能模型响应相关的元数据的接口。
+ *
  * Interface representing metadata associated with an AI model's response.
  *
  * @author Mark Pollack

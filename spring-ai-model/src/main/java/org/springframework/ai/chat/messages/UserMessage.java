@@ -35,6 +35,10 @@ import org.springframework.util.StringUtils;
  * A message of the type 'user' passed as input Messages with the user role are from the
  * end-user or developer. They represent questions, prompts, or any input that you want
  * the generative to respond to.
+ *
+ * <p></p>
+ * 类型为“user”的消息作为输入传递。具有“user”角色的消息来自最终用户或开发人员。
+ * 它们代表问题、提示或您希望生成式程序响应的任何输入。
  */
 public class UserMessage extends AbstractMessage implements MediaContent {
 

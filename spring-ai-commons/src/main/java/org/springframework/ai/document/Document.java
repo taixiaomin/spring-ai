@@ -35,11 +35,14 @@ import org.springframework.util.StringUtils;
 /**
  * A document is a container for the content and metadata of a document. It also contains
  * the document's unique ID.
+ *文档是文档内容和元数据的容器。它还包含：文档的唯一ID。
  *
  * A Document can hold either text content or media content, but not both.
+ * 文档可以包含文本内容或媒体内容，但不能同时包含两者。
  *
  * It is intended to be used to take data from external sources as part of spring-ai's ETL
  * pipeline.
+ * 它旨在用于从外部来源获取数据，作为 spring-ai 的 ETL 管道的一部分。
  *
  * <p>
  * Example of creating a text document: <pre>{@code

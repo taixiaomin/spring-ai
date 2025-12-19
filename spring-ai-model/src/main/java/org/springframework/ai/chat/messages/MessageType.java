@@ -25,6 +25,8 @@ public enum MessageType {
 	/**
 	 * A {@link Message} of type {@literal user}, having the user role and originating
 	 * from an end-user or developer.
+	 *
+	 *  具有用户角色，并且源自最终用户或开发人员。
 	 * @see UserMessage
 	 */
 	USER("user"),
@@ -32,6 +34,11 @@ public enum MessageType {
 	/**
 	 * A {@link Message} of type {@literal assistant} passed in subsequent input
 	 * {@link Message Messages} as the {@link Message} generated in response to the user.
+	 * </P>
+	 * 类型为 {@literal assistant} 的 {@link Message}
+	 * 在后续输入 {@link Message Messages} 中作为响应用户生成的 {@link Message} 传递。
+	 * </P>
+	 * * @see AssistantMessage
 	 * @see AssistantMessage
 	 */
 	ASSISTANT("assistant"),
@@ -40,6 +47,9 @@ public enum MessageType {
 	 * A {@link Message} of type {@literal system} passed as input {@link Message
 	 * Messages} containing high-level instructions for the conversation, such as behave
 	 * like a certain character or provide answers in a specific format.
+	 * </p>
+	 * 类型为 {@literal system} 的 {@link Message} 作为输入传递，
+	 * {@link Message Messages} 包含对话的高级指令，例如表现得像某个角色或以特定格式提供答案。
 	 * @see SystemMessage
 	 */
 	SYSTEM("system"),
@@ -47,6 +57,9 @@ public enum MessageType {
 	/**
 	 * A {@link Message} of type {@literal function} passed as input {@link Message
 	 * Messages} with function content in a chat application.
+	 *
+	 * 在chat application中，以 {@link Message Messages} 的形式传递类型为 {@literal function} 的 {@link Message}，其中包含函数内容。
+	 *
 	 * @see ToolResponseMessage
 	 */
 	TOOL("tool");

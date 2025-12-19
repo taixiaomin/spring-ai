@@ -28,15 +28,15 @@ public final class SpringAIModelProperties {
 
 	public static final String EMBEDDING_MODEL = MODEL_PREFIX + ".embedding";
 
-	public static final String TEXT_EMBEDDING_MODEL = MODEL_PREFIX + ".embedding.text";
+	public static final String TEXT_EMBEDDING_MODEL = MODEL_PREFIX + ".embedding.text"; // 向量-文本
 
-	public static final String MULTI_MODAL_EMBEDDING_MODEL = MODEL_PREFIX + ".embedding.multimodal";
+	public static final String MULTI_MODAL_EMBEDDING_MODEL = MODEL_PREFIX + ".embedding.multimodal"; // 向量-多模态
 
-	public static final String IMAGE_MODEL = MODEL_PREFIX + ".image";
+	public static final String IMAGE_MODEL = MODEL_PREFIX + ".image"; // 图片
 
-	public static final String AUDIO_TRANSCRIPTION_MODEL = MODEL_PREFIX + ".audio.transcription";
+	public static final String AUDIO_TRANSCRIPTION_MODEL = MODEL_PREFIX + ".audio.transcription"; // 音频转录
 
-	public static final String AUDIO_SPEECH_MODEL = MODEL_PREFIX + ".audio.speech";
+	public static final String AUDIO_SPEECH_MODEL = MODEL_PREFIX + ".audio.speech"; // 语音音频
 
 	public static final String MODERATION_MODEL = MODEL_PREFIX + ".moderation";
 

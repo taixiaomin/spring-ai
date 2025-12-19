@@ -77,28 +77,34 @@ public final class MessageWindowChatMemory implements ChatMemory {
 		this.chatMemoryRepository.deleteByConversationId(conversationId);
 	}
 
+	// 将memoryMessages与newMessages 合并添加进内存
 	private List<Message> process(List<Message> memoryMessages, List<Message> newMessages) {
 		List<Message> processedMessages = new ArrayList<>();
 
 		Set<Message> memoryMessagesSet = new HashSet<>(memoryMessages);
+
+		// 新消息中是否有已经存在的 SystemMessage
 		boolean hasNewSystemMessage = newMessages.stream()
 			.filter(SystemMessage.class::isInstance)
 			.anyMatch(message -> !memoryMessagesSet.contains(message));
 
+		// 已经处理的非 SystemMessage的 Message
 		memoryMessages.stream()
 			.filter(message -> !(hasNewSystemMessage && message instanceof SystemMessage))
 			.forEach(processedMessages::add);
 
+		// 没有超过限制，直接新旧加起来直接返回
 		processedMessages.addAll(newMessages);
-
 		if (processedMessages.size() <= this.maxMessages) {
 			return processedMessages;
 		}
 
+		// 超出多少需要被删除
 		int messagesToRemove = processedMessages.size() - this.maxMessages;
 
 		List<Message> trimmedMessages = new ArrayList<>();
 		int removed = 0;
+		// 保留最新的 maxMessages的数据
 		for (Message message : processedMessages) {
 			if (message instanceof SystemMessage || removed >= messagesToRemove) {
 				trimmedMessages.add(message);

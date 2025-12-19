@@ -27,6 +27,8 @@ import org.springframework.lang.Nullable;
 /**
  * Represents a tool whose execution can be triggered by an AI model.
  *
+ * 代表一种可以由人工智能模型触发执行的工具。
+ *
  * @author Thomas Vitale
  * @since 1.0.0
  */

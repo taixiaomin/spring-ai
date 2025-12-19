@@ -22,6 +22,9 @@ package org.springframework.ai.model;
  * influence the behavior and output of AI models. It is designed to provide flexibility
  * and adaptability in different AI scenarios, ensuring that the AI models can be
  * fine-tuned according to specific requirements.
+ * 此接口代表了人工智能模型交互的可自定义选项。
+ * 此接口允许指定各种设置和参数，这些设置和参数可以影响人工智能模型的行为和输出。
+ * 它旨在提供灵活性和适应性，以应对不同的人工智能场景，确保人工智能模型可以根据特定需求进行微调。
  *
  * @author Mark Pollack
  * @since 0.8.0

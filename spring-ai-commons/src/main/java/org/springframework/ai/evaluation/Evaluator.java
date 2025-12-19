@@ -25,6 +25,7 @@ import org.springframework.util.StringUtils;
 @FunctionalInterface
 public interface Evaluator {
 
+	// 评估
 	EvaluationResponse evaluate(EvaluationRequest evaluationRequest);
 
 	default String doGetSupportingData(EvaluationRequest evaluationRequest) {

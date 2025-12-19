@@ -536,6 +536,8 @@ public class DefaultChatClient implements ChatClient {
 			// CHECKSTYLE:OFF
 			var chatClientResponse = observation.observe(() -> {
 				// Apply the advisor chain that terminates with the ChatModelCallAdvisor.
+
+				// 显式调用 advisor  DefaultAroundAdvisorChain.nextCall
 				var response = this.advisorChain.nextCall(chatClientRequest);
 				observationContext.setResponse(response);
 				return response;
@@ -1044,6 +1046,9 @@ public class DefaultChatClient implements ChatClient {
 		private BaseAdvisorChain buildAdvisorChain() {
 			// At the stack bottom add the model call advisors.
 			// They play the role of the last advisors in the advisor chain.
+
+			// 在堆栈底部添加模型调用advisor。它们扮演顾问链中最后一个advisor的角色。
+			// 最后一个链才是真正请求执行模型的call方法 （var advisor = this.callAdvisors.pop();）
 			this.advisors.add(ChatModelCallAdvisor.builder().chatModel(this.chatModel).build());
 			this.advisors.add(ChatModelStreamAdvisor.builder().chatModel(this.chatModel).build());
 

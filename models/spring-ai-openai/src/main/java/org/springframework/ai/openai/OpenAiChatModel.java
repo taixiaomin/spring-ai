@@ -195,6 +195,7 @@ public class OpenAiChatModel implements ChatModel {
 					this.observationRegistry)
 			.observe(() -> {
 
+				// 模板请求，响应封装为ChatCompletion
 				ResponseEntity<ChatCompletion> completionEntity = RetryUtils.execute(this.retryTemplate,
 						() -> this.openAiApi.chatCompletionEntity(request, getAdditionalHttpHeaders(prompt)));
 
@@ -224,6 +225,7 @@ public class OpenAiChatModel implements ChatModel {
 				}).toList();
 				// @formatter:on
 
+				// 从header 中提取响应头限流
 				RateLimit rateLimit = OpenAiResponseHeaderExtractor.extractAiResponseHeaders(completionEntity);
 
 				// Current usage
@@ -240,10 +242,12 @@ public class OpenAiChatModel implements ChatModel {
 
 			});
 
+		// 工具 tool的决策
 		if (this.toolExecutionEligibilityPredicate.isToolExecutionRequired(prompt.getOptions(), response)) {
 			var toolExecutionResult = this.toolCallingManager.executeToolCalls(prompt, response);
 			if (toolExecutionResult.returnDirect()) {
 				// Return tool execution result directly to the client.
+				// 将工具执行结果直接返回给客户端。
 				return ChatResponse.builder()
 					.from(response)
 					.generations(ToolExecutionResult.buildGenerations(toolExecutionResult))
@@ -251,6 +255,7 @@ public class OpenAiChatModel implements ChatModel {
 			}
 			else {
 				// Send the tool execution result back to the model.
+				// 将工具执行结果发送回模型。
 				return this.internalCall(new Prompt(toolExecutionResult.conversationHistory(), prompt.getOptions()),
 						response);
 			}

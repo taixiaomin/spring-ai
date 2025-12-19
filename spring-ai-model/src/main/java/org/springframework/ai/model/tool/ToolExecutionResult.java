@@ -27,6 +27,11 @@ import org.springframework.ai.chat.model.Generation;
 
 /**
  * The result of a tool execution.
+ * <p>
+ * 1. tool执行完成后生成结果
+ * 2. 通过 conversationHistory() 方法保存完整的对话上下文
+ * 3. 可选择是否直接返回结果(returnDirect())
+ * 4/ 使用 buildGenerations() 方法将工具响应转换为标准的生成结果格式
  *
  * @author Thomas Vitale
  * @since 1.0.0
@@ -67,9 +72,11 @@ public interface ToolExecutionResult {
 	static List<Generation> buildGenerations(ToolExecutionResult toolExecutionResult) {
 		List<Message> conversationHistory = toolExecutionResult.conversationHistory();
 		List<Generation> generations = new ArrayList<>();
+		// 处理最后一个，转换成Generation
 		if (conversationHistory
 			.get(conversationHistory.size() - 1) instanceof ToolResponseMessage toolResponseMessage) {
 			toolResponseMessage.getResponses().forEach(response -> {
+				// AssistantMessage AI响应message
 				AssistantMessage assistantMessage = new AssistantMessage(response.responseData());
 				Generation generation = new Generation(assistantMessage,
 						ChatGenerationMetadata.builder()

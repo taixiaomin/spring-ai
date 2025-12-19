@@ -25,6 +25,7 @@ import org.springframework.util.Assert;
 /**
  * Interface for determining when tool execution should be performed based on model
  * responses.
+ * 主要作用是判断是否应该执行工具调用的决策器。
  *
  * @author Christian Tzolov
  */

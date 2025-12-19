@@ -24,7 +24,8 @@ import org.springframework.ai.tool.definition.ToolDefinition;
 
 /**
  * Service responsible for managing the tool calling process for a chat model.
- *
+ * 默认实现是 {@link DefaultToolCallingManager}
+ * 在使用过程中通过 {@link ToolCallingAutoConfiguration} 自动装配到IOC中
  * @author Thomas Vitale
  * @since 1.0.0
  */
@@ -32,11 +33,15 @@ public interface ToolCallingManager {
 
 	/**
 	 * Resolve the tool definitions from the model's tool calling options.
+	 * 从模型的工具调用选项中解析出可用的工具定义
+	 * 将配置转换为具体的 ToolDefinition 对象列表
 	 */
 	List<ToolDefinition> resolveToolDefinitions(ToolCallingChatOptions chatOptions);
 
 	/**
 	 * Execute the tool calls requested by the model.
+	 * 执行模型请求的工具调用
+	 * 处理 Prompt 和 ChatResponse 中包含的工具调用请求，返回工具执行结果 ToolExecutionResult
 	 */
 	ToolExecutionResult executeToolCalls(Prompt prompt, ChatResponse chatResponse);
 

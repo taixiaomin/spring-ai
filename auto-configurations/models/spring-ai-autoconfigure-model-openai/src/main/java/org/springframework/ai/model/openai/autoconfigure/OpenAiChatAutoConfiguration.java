@@ -85,24 +85,47 @@ public class OpenAiChatAutoConfiguration {
 
 	@Bean
 	@ConditionalOnMissingBean
+	/*
+	 * 补充：
+	 * ObjectProvider<T>。它是 Spring 4.3+ 引入的一个接口，专门用于解决可选依赖和延迟获取的问题。
+	 * 使用 ObjectProvider 而不是直接注入对象，是为了体现 “松耦合” 和 “容错性”：
+	 * 1. 可选性 (Optional)：如果你的项目中没有引入 Actuator（没有监控需求），observationRegistry.getIfUnique() 会返回 null 或默认值，程序不会因为找不到 Bean 而报错崩溃。
+	 * 2. 避免冲突：如果容器中有多个同类型的 Bean，getIfUnique 可以安全地处理，或者允许你自定义回退策略。
+	 * 3. 延迟加载：只有在真正构建 chatModel 时，才会去容器里“寻找”这些 Bean。
+	 */
 	public OpenAiChatModel openAiChatModel(OpenAiApi openAiApi, OpenAiChatProperties chatProperties,
 			ToolCallingManager toolCallingManager, RetryTemplate retryTemplate,
+
+			/* 监控注册表 这是 Micrometer Observation 的核心组件。它负责收集运行时的各种指标（Metrics）和追踪信息（Traces）。例如：模型响应时间、Token 消耗等。
+			来源于 spring-boot-starter-actuator # 当引入时通过 ObservationAutoConfiguration自动装配
+			当引入actuator时使用actuator的，如果没有引入，使用ObservationRegistry.NOOP
+			*/
 			ObjectProvider<ObservationRegistry> observationRegistry,
+
+			/*
+			观测策略 它定义了指标和日志的命名规范和标签（Tags）策略。比如你可以通过自定义它，来决定在 Prometheus 监控里显示的 Key 叫 ai.model.name 还是 openai.chat.id。
+			在OpenAiChatModel.java 中定义了 DEFAULT_OBSERVATION_CONVENTION
+			当IOC中不存在时使用兜底的 DEFAULT_OBSERVATION_CONVENTION
+			*/
 			ObjectProvider<ChatModelObservationConvention> observationConvention,
+
+			/*
+			工具执行资格断言 这是一个决策器。当大模型（LLM）想要调用某个外部函数（Tool）时，由它来决定“当前上下文是否允许运行该工具”。
+			当IOC中不存在时使用兜底的 DefaultToolExecutionEligibilityPredicate
+			*/
 			ObjectProvider<ToolExecutionEligibilityPredicate> openAiToolExecutionEligibilityPredicate) {
 
 		var chatModel = OpenAiChatModel.builder()
-			.openAiApi(openAiApi)
-			.defaultOptions(chatProperties.getOptions())
-			.toolCallingManager(toolCallingManager)
+			.openAiApi(openAiApi) // OpenAiApi 的基础配置
+			.defaultOptions(chatProperties.getOptions()) // Chat 参数
+			.toolCallingManager(toolCallingManager) // 工具tool 管理器
 			.toolExecutionEligibilityPredicate(
-					openAiToolExecutionEligibilityPredicate.getIfUnique(DefaultToolExecutionEligibilityPredicate::new))
-			.retryTemplate(retryTemplate)
-			.observationRegistry(observationRegistry.getIfUnique(() -> ObservationRegistry.NOOP))
+					openAiToolExecutionEligibilityPredicate.getIfUnique(DefaultToolExecutionEligibilityPredicate::new)) // 工具tool 调用决策器
+			.retryTemplate(retryTemplate) // 重试组件
+			.observationRegistry(observationRegistry.getIfUnique(() -> ObservationRegistry.NOOP)) // 监控注册表
 			.build();
 
 		observationConvention.ifAvailable(chatModel::setObservationConvention);
-
 		return chatModel;
 	}
 
